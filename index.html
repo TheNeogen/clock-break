@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Перерыв — когда вернуться</title>
-<meta name="description" content="Аналоговый циферблат и время возвращения с перерыва. Введи длительность перерыва в минутах.">
+<title>Время — циферблат</title>
+<meta name="description" content="Аналоговый циферблат, который показывает введённое время.">
 <meta name="theme-color" content="#0c131b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Перерыв">
+<meta name="apple-mobile-web-app-title" content="Время">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -110,129 +110,111 @@
     .clock.is-animated #minuteHand { transition: none; }
   }
 
-  /* ---------- Ввод минут и кнопка ---------- */
+  /* ---------- Ввод времени ---------- */
 
-  .panel {
-    padding: 16px 16px 14px;
+  .time-panel {
+    padding: 16px;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
+  }
+
+  .time-input {
+    position: relative;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 2.2vw, 9px);
+    padding: 4px;
+    border-radius: 20px;
+    cursor: text;
+    touch-action: manipulation;
   }
 
-  .field {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    width: 100%;
-  }
-
-  .field span {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .field input {
-    width: min(62vw, 200px);
-    height: 66px;
-    padding: 0 12px;
-    border-radius: 18px;
-    border: 1px solid var(--line-strong);
-    background: var(--field);
-    color: var(--text);
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    outline: none;
-    -webkit-appearance: none;
-    appearance: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-
-  .field input:focus {
-    border-color: var(--accent);
+  .time-input:focus-within {
     box-shadow: 0 0 0 3px rgba(240, 178, 63, .18);
   }
 
-  .btn {
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-    touch-action: manipulation;
+  .digit {
+    width: clamp(48px, 14.5vw, 62px);
+    height: clamp(62px, 18vw, 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid var(--line-strong);
+    background: var(--field);
+    color: var(--text);
+    font-size: clamp(32px, 10vw, 42px);
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
     -webkit-user-select: none;
     user-select: none;
   }
 
-  .btn:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+  .time-input:focus-within .digit {
+    border-color: rgba(240, 178, 63, .55);
   }
 
-  .btn-round {
-    margin-top: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 6px 12px 6px 8px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.2;
-    color: #241704;
-    background: linear-gradient(180deg, #ffd06a 0%, #f0ae3a 55%, #dc921f 100%);
-    box-shadow:
-      0 5px 10px -5px rgba(240, 178, 63, .55),
-      inset 0 1px 0 rgba(255, 255, 255, .45);
-    transition: transform .12s ease, filter .12s ease;
+  .digit.is-next {
+    border-color: var(--accent);
+    background: rgba(240, 178, 63, .08);
   }
 
-  .btn-round:active {
-    transform: translateY(1px) scale(.98);
-    filter: brightness(.96);
+  .digit:empty::before {
+    content: "–";
+    color: rgba(143, 163, 184, .4);
   }
 
-  .round-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: rgba(36, 23, 4, .14);
-    box-shadow: inset 0 0 0 1px rgba(36, 23, 4, .25);
-    font-size: 8px;
-    font-weight: 800;
-    flex: none;
+  .colon {
+    font-size: clamp(28px, 8vw, 36px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--muted);
+    padding: 0 1px;
+    transform: translateY(-2px);
+    -webkit-user-select: none;
+    user-select: none;
   }
 
-  .round-note {
-    min-height: 18px;
-    margin: 7px 0 0;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--accent-2);
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-    opacity: 0;
-    transition: opacity .2s ease;
+  .time-input.is-filled .digit {
+    border-color: rgba(240, 178, 63, .5);
   }
 
-  .round-note.show { opacity: 1; }
+  @keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+  }
+
+  .time-input.is-nudge { animation: nudge .18s ease; }
+
+  /* невидимое поле ловит ввод с клавиатуры и открывает цифровую клавиатуру на телефоне */
+  .time-capture {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    caret-color: transparent;
+    font-size: 16px; /* iOS не зумит страницу при фокусе */
+    opacity: .01;
+    outline: none;
+    cursor: text;
+    -webkit-appearance: none;
+    appearance: none;
+  }
 </style>
 </head>
 <body>
 <main class="app">
 
   <!-- Циферблат -->
-  <section class="card clock-card" aria-label="Время возвращения">
+  <section class="card clock-card" aria-label="Время на циферблате">
     <svg class="clock" id="clock" viewBox="0 0 240 240" role="img" aria-label="Аналоговые часы">
       <defs>
         <radialGradient id="bezelGrad" cx="35%" cy="28%" r="85%">
@@ -278,17 +260,18 @@
     </svg>
   </section>
 
-  <!-- Минуты перерыва и округление -->
-  <section class="card panel" aria-label="Длительность перерыва">
-    <label class="field">
-      <span>Перерыв, минут</span>
-      <input id="durMin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="15" aria-label="Сколько минут длится перерыв">
-    </label>
-    <button type="button" class="btn btn-round" id="roundBtn">
-      <span class="round-badge" aria-hidden="true">5′</span>
-      Округлить
-    </button>
-    <p class="round-note" id="roundNote" aria-live="polite"></p>
+  <!-- Ввод времени ЧЧ:ММ -->
+  <section class="card time-panel" aria-label="Ввод времени">
+    <div class="time-input" id="timeInput">
+      <span class="digit" id="d0" aria-hidden="true"></span>
+      <span class="digit" id="d1" aria-hidden="true"></span>
+      <span class="colon" aria-hidden="true">:</span>
+      <span class="digit" id="d2" aria-hidden="true"></span>
+      <span class="digit" id="d3" aria-hidden="true"></span>
+      <input class="time-capture" id="timeCapture" type="text" inputmode="numeric"
+             pattern="[0-9]*" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="Введите время в формате часы и минуты">
+    </div>
   </section>
 
 </main>
@@ -304,12 +287,9 @@
   var minuteHand = $('minuteHand');
   var ticks = $('ticks');
   var numerals = $('numerals');
-  var durMin = $('durMin');
-  var roundBtn = $('roundBtn');
-  var roundNote = $('roundNote');
-
-  var DAY = 1440;       // минут в сутках
-  var MAX_MIN = 1439;   // максимальная длительность перерыва
+  var timeInput = $('timeInput');
+  var capture = $('timeCapture');
+  var cells = [$('d0'), $('d1'), $('d2'), $('d3')];
 
   /* ---------- Построение циферблата ---------- */
 
@@ -350,25 +330,13 @@
     }
   })();
 
-  /* ---------- Помощники времени ---------- */
+  /* ---------- Отрисовка часов ---------- */
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
 
   function fmt(total) {
     return pad2(Math.floor(total / 60) % 24) + ':' + pad2(total % 60);
   }
-
-  function roundUp5(total) {
-    return (Math.ceil(total / 5) * 5) % DAY;
-  }
-
-  function clampInt(value, min, max) {
-    var n = parseInt(value, 10);
-    if (isNaN(n)) return min;
-    return Math.min(max, Math.max(min, n));
-  }
-
-  /* ---------- Отрисовка часов ---------- */
 
   var curHourAng = null;
   var curMinAng = null;
@@ -384,7 +352,7 @@
       curHourAng = hAng;
     }
 
-    // кратчайший путь по циферблату (чтобы стрелки не крутились назад через весь круг)
+    // кратчайший путь по циферблату
     var dm = ((mAng - curMinAng) % 360 + 540) % 360 - 180;
     var dh = ((hAng - curHourAng) % 360 + 540) % 360 - 180;
 
@@ -393,105 +361,190 @@
 
     minuteHand.style.transform = 'rotate(' + curMinAng + 'deg)';
     hourHand.style.transform = 'rotate(' + curHourAng + 'deg)';
+    clockEl.setAttribute('aria-label', 'Аналоговые часы: ' + fmt(total));
   }
 
-  /* ---------- Состояние ---------- */
+  /* ---------- Состояние ввода ---------- */
 
-  var baseDep = null;       // время ухода (минуты от полуночи): «сейчас» в момент ввода
-  var roundedReturn = null; // null — показываем без округления, иначе — округлённое вверх
+  var digits = [];          // введённые цифры: 0..4 штуки
+  var lastLiveTotal = null; // последнее показанное текущее время (минуты)
 
-  function captureNow() {
+  function liveTotal() {
     var d = new Date();
-    baseDep = d.getHours() * 60 + d.getMinutes();
+    return d.getHours() * 60 + d.getMinutes();
   }
 
-  function readMinutes() {
-    return clampInt(durMin.value, 0, MAX_MIN);
+  function isComplete() {
+    return digits.length === 4;
+  }
+
+  function enteredTotal() {
+    return parseInt(digits[0], 10) * 600 + parseInt(digits[1], 10) * 60 +
+           parseInt(digits[2], 10) * 10 + parseInt(digits[3], 10);
+  }
+
+  function syncCells() {
+    var i;
+    for (i = 0; i < 4; i++) {
+      cells[i].textContent = digits[i] || '';
+      cells[i].classList.toggle('is-next', !isComplete() && digits.length === i);
+    }
+    timeInput.classList.toggle('is-filled', isComplete());
+  }
+
+  function syncCapture() {
+    capture.value = digits.join('');
+    try {
+      capture.setSelectionRange(capture.value.length, capture.value.length);
+    } catch (e) { /* ignore */ }
   }
 
   function render() {
-    if (baseDep === null) captureNow();
-    var raw = (baseDep + readMinutes()) % DAY;
-    var shown = roundedReturn === null ? raw : roundedReturn;
-
-    drawClock(shown);
-    clockEl.setAttribute('aria-label', 'Аналоговые часы: ' + fmt(shown));
-
-    return { raw: raw, shown: shown };
+    syncCells();
+    if (isComplete()) {
+      drawClock(enteredTotal());
+    } else {
+      lastLiveTotal = liveTotal();
+      drawClock(lastLiveTotal);
+    }
   }
 
-  function clearNote() {
-    roundNote.classList.remove('show');
-    roundNote.textContent = '';
+  function nudge() {
+    timeInput.classList.remove('is-nudge');
+    // перезапуск анимации
+    void timeInput.offsetWidth;
+    timeInput.classList.add('is-nudge');
   }
 
-  /* ---------- Поле минут ---------- */
+  function addDigit(d) {
+    var len = digits.length;
 
-  durMin.addEventListener('input', function () {
-    var clean = durMin.value.replace(/\D+/g, '').slice(0, 4);
-    if (clean !== durMin.value) durMin.value = clean;
+    if (!/^[0-9]$/.test(d)) return false;
 
-    // время ухода — «сейчас» в момент ввода; округление сбрасывается
-    captureNow();
-    roundedReturn = null;
-    clearNote();
+    if (len === 0) {
+      if (d <= '2') {
+        digits = [d];
+      } else {
+        // 3..9 в первом разряде — сразу как 03..09
+        digits = ['0', d];
+      }
+      return true;
+    }
+
+    if (len === 1) {
+      if (digits[0] === '2' && d > '3') return false;
+      digits.push(d);
+      return true;
+    }
+
+    if (len === 2) {
+      if (d > '5') return false;
+      digits.push(d);
+      return true;
+    }
+
+    if (len === 3) {
+      digits.push(d);
+      return true;
+    }
+
+    return false;
+  }
+
+  /* ---------- Ввод с клавиатуры / экранной клавиатуры ---------- */
+
+  capture.addEventListener('input', function () {
+    var prev = digits.join('');
+    var val = capture.value.replace(/\D+/g, '');
+    var added = '';
+    var i;
+
+    if (val === prev) {
+      syncCapture();
+      return;
+    }
+
+    if (val.length < prev.length) {
+      // удалили одну или несколько цифр (Backspace)
+      digits = digits.slice(0, Math.max(0, digits.length - (prev.length - val.length)));
+      syncCapture();
+      render();
+      return;
+    }
+
+    // если время уже было введено полностью, первая новая цифра стирает всё старое
+    if (prev.length === 4) {
+      digits = [];
+      added = val.slice(prev.length);
+    } else if (val.indexOf(prev) === 0) {
+      added = val.slice(prev.length);
+    } else {
+      // вставка/замена: берём последние новые символы
+      added = val.slice(Math.min(prev.length, val.length - 1));
+    }
+
+    if (!added) {
+      syncCapture();
+      return;
+    }
+
+    var hadError = false;
+    for (i = 0; i < added.length; i++) {
+      if (!addDigit(added[i])) {
+        hadError = true;
+        break;
+      }
+    }
+    if (hadError) nudge();
+
+    syncCapture();
     render();
   });
 
-  durMin.addEventListener('focus', function () {
-    requestAnimationFrame(function () {
-      try { durMin.select(); } catch (e) { /* ignore */ }
-    });
-  });
-
-  durMin.addEventListener('blur', function () {
-    var normalized = String(clampInt(durMin.value, 0, MAX_MIN));
-
-    if (normalized !== durMin.value) {
-      durMin.value = normalized;
-      captureNow();
-      roundedReturn = null;
-      clearNote();
-      render();
-    }
-  });
-
-  durMin.addEventListener('keydown', function (e) {
+  capture.addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      durMin.blur();
+      capture.blur();
     }
   });
 
-  /* ---------- Округление вверх до 5 минут ---------- */
-
-  roundBtn.addEventListener('click', function () {
-    if (baseDep === null) captureNow();
-
-    var raw = (baseDep + readMinutes()) % DAY;
-    var rounded = roundUp5(raw);
-
-    roundedReturn = rounded;
-    render();
-
-    roundNote.textContent = (rounded === raw)
-      ? 'Уже ровно: ' + fmt(raw)
-      : 'Округлено: ' + fmt(raw) + ' → ' + fmt(rounded);
-    roundNote.classList.add('show');
+  capture.addEventListener('focus', function () {
+    // после появления клавиатуры курсор всегда в конце ввода
+    var setEnd = function () {
+      syncCapture();
+    };
+    setTimeout(setEnd, 0);
   });
 
-  /* ---------- Старт ---------- */
+  // тап по любой ячейке открывает ввод (на iOS фокус на скрытом input)
+  timeInput.addEventListener('click', function (e) {
+    if (e.target !== capture) capture.focus();
+  });
+
+  /* ---------- Текущее время, пока своё не введено ---------- */
+
+  function tickLive() {
+    if (isComplete()) return;
+    var now = liveTotal();
+    if (now !== lastLiveTotal) {
+      lastLiveTotal = now;
+      drawClock(now);
+    }
+  }
 
   (function init() {
-    durMin.value = '15';
-    captureNow();
-    render();
-    // плавная анимация стрелок включается только после первой отрисовки
+    capture.value = '';
+    syncCells();
+    lastLiveTotal = liveTotal();
+    drawClock(lastLiveTotal);
+
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         clockEl.classList.add('is-animated');
       });
     });
+
+    setInterval(tickLive, 1000);
   })();
 
   /* ---------- Service Worker (только при открытии по http/https) ---------- */

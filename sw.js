@@ -1,5 +1,5 @@
 /* Service Worker: кэширует приложение, чтобы оно работало без интернета */
-var CACHE = 'clock-break-v3';
+var CACHE = 'clock-break-v4';
 var ASSETS = [
   './',
   './index.html',
